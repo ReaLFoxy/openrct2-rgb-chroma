@@ -1,116 +1,117 @@
-# OpenRCT2 RGB Chroma (v1.1.0)
+# OpenRCT2 RGB Chroma
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![OpenRCT2](https://img.shields.io/badge/OpenRCT2-v0.4.0%2B-green.svg)](https://openrct2.io)
-
-A dedicated, ultra-high-performance **60 FPS Real-Time Rainbow RGB Chroma FX** plugin for [OpenRCT2](https://openrct2.io).
+A real-time **60 FPS Rainbow RGB Chroma FX** plugin for [OpenRCT2](https://openrct2.io) that synchronizes roller coaster trains, track structures, water palettes, shop stalls, guest items, and staff uniforms with minimal performance overhead.
 
 ---
 
-## 🌟 Credits & Authors
+## 🌟 Credits & Acknowledgements
 
-* **Lead Developer:** [ReaLFoxy](https://github.com/ReaLFoxy)
-* **AI Coding Partner:** Google Gemini 3.8 Flash (High)
-
----
-
-## 💡 About RGB Chroma
-
-**RGB Chroma** transforms your OpenRCT2 park into a dazzling, synchronized RGB light show! From roller coaster trains to track structures, water bodies, souvenir stalls, guest accessories, and staff uniforms, everything dances together to real-time continuous rainbow waves running at a silky-smooth **60 FPS** with **zero lag**.
+* **Author & Project:** Created by **[ReaLFoxy](https://github.com/ReaLFoxy)**.
+* **AI Coding Assistance:** Developed with **Google Gemini 3.8 Flash (High)**.
 
 ---
 
-## ✨ Features
+## ⚙️ How It Works
 
-### 🌈 Dual Animation FX Modes
-* 🌊 **Smooth Breathing RGB**: 32-step serpentine traversal through OpenRCT2's native color palette grid, providing organic, breathing color transitions without harsh jumps.
-* 🌈 **Classic Rainbow Spectrum**: 9-step vibrant spectrum rotation.
+**RGB Chroma** animates park color palettes in real time at **60 FPS** while automatically capturing a pre-RGB snapshot so you can step, pause, commit colors permanently, or restore original ride and water schemes.
 
-### 🎢 Intelligent Vehicle Styling
-* **Per Car (Rainbow Cars)**: Colors shift dynamically backward along the train from car to car in real time. Works dynamically with any train length ($1 \sim N$ cars)!
-* **Per Train (Distinct Trains)**: Each train cycles with its own harmonized phase offset.
-* **All Same (Synchronized)**: Synchronous train-wide color cycle.
-* **Automatic In-Game Sync**: Automatically synchronizes OpenRCT2's internal `vehicleColourSettings` (`type: 6`) to match the selected mode.
+### Animation & Control Pipeline
 
-### 🎡 Multi-Target Animation
-* **Vehicles**: Real-time coloring for roller coaster trains, tracked rides, and flat rides (Carousel, Ferris Wheel, Enterprise, Top Spin, Launched Freefall, etc.).
-* **Tracks & Ride Structures**: Synchronous wave animation cycling Main and Alt 1–3 schemes across all coaster tracks, towers, and flat ride frames simultaneously. Alt schemes 1–3 feature a staggered 2-step phase delay per index, creating dynamic multi-color track gradients along coaster layouts.
-* **Water Bodies (RGB Chroma Cycle)**: Real-time water palette shifting locked 1:1 with the park's main chroma cycle. Breathes in harmony across all 32 steps in Breathing mode, or cycles through 9 bold spectrum colors in Classic mode.
-* **Balloons & Shops**: Real-time color transitions for guest balloons, umbrellas, and the merchandise displayed on stall sprites (Balloon Stalls, Souvenir Stalls, Hat Stalls, T-Shirt Stalls, Information Kiosks, and facilities).
-* **Guests & Staff Clothes**: Synchronized T-shirts and hats for guests, plus harmonized uniforms for **Handymen**, **Mechanics**, and **Security Guards**.
+1. **Dual Animation FX Modes:**
+   * **Smooth Breathing RGB:** 32-step serpentine traversal across OpenRCT2's native color palette grid for organic transitions without harsh jumps.
+   * **Classic Rainbow Spectrum:** 9-step high-contrast spectrum rotation.
+2. **Intelligent Vehicle Styling:**
+   * **Per Car (Rainbow Cars):** Colors shift dynamically backward along the train from car to car across any train length (`1` to `N` cars).
+   * **Per Train (Distinct Trains):** Each train cycles with a harmonized phase offset.
+   * **All Same (Synchronized):** Applies a unified color cycle across the entire ride.
+   * **Automatic In-Game Sync:** Synchronizes OpenRCT2's internal `vehicleColourSettings` (`type: 6`) to match the selected mode.
+3. **Multi-Target Coverage:**
+   * **Vehicles:** Roller coaster trains, tracked rides, and flat rides (Carousel, Ferris Wheel, Enterprise, Top Spin, Launched Freefall, etc.).
+   * **Tracks & Ride Structures:** Synchronized Main and Alt 1–3 schemes across coaster tracks, towers, and ride frames, with a 2-step staggered phase delay per alt slot.
+   * **Water Bodies (RGB Chroma Cycle):** 1:1 lockstep water palette cycling across all 32 steps in Breathing mode or 9 spectrum colors in Classic mode.
+   * **Balloons & Shops:** Real-time transitions for guest balloons, umbrellas, and stall merchandise sprites (Balloon, Souvenir, Hat, T-Shirt Stalls, Information Kiosks, and facilities).
+   * **Guests & Staff Clothes:** Synchronized guest shirts and hats alongside Handyman, Mechanic, and Security Guard uniforms.
+4. **Direct In-Memory Updates & Controls:**
+   * **Direct `car.colours` Updates:** Bypasses game action queue bottlenecks for moving coaster cars and guest items.
+   * **`< Prev Step` / `Next Step >` Navigation:** Automatically pauses animation and steps one palette tick backward or forward for color inspection.
+   * **Apply Current as Permanent:** Commits the current RGB palette combination (including multi-car/train vehicle schemes and water color) into the park save permanently.
+   * **Stop RGB (Keep Colors) / Restart RGB:** Freezes or resumes the animation without reverting colors.
+   * **Stop RGB & Restore Colors:** Restores rides, tracks, and water back to their captured baseline snapshot.
+   * **Speed Presets:** `Slow (Chill Wave)`, `Normal (Classic Chroma)`, and `Fast (Hyper Gamer RGB)`.
 
-### ⚡ Zero-Lag Architecture & Controls
-* **Direct Entity In-Memory Updates**: Moving coaster cars and guest clothes update via direct memory manipulation (`car.colours`), eliminating game action queue bottlenecks and guaranteeing **rock-solid 60 FPS**.
-* **Automatic Snapshot & Restore**: When RGB Chroma is enabled or stepped manually, an in-memory snapshot of your park's original colors is captured.
-* **`< Prev Step` / `Next Step >` Frame-by-Frame Navigation**: Step through the RGB color phases one tick at a time while stopped. Automatically pauses active animation, allowing players to leisurely browse and inspect every color combination across trains, tracks, water, and stalls.
-* **Apply Current as Permanent**: Found a stunning color palette combination you love? Freeze and commit the current colors to your park's save file permanently as the new default!
-* **Stop RGB (Keep Colors) / Restart RGB**: Freezes the animation in place without reverting colors, letting you pause or resume the RGB wave whenever you like.
-* **Stop RGB & Restore Colors**: Reverts all rides, stalls, water, and structures back to their pre-RGB original baseline colors.
+---
 
-### ⏱️ Speed Controls
-* `Slow (Chill Wave)`
-* `Normal (Classic Chroma)`
-* `Fast (Hyper Gamer RGB)`
+## 🚀 Features in v1.1.0
+
+* **Synchronized 32-Step Water RGB Cycle:** Added lockstep palette cycling with 32 bundled custom water JSON objects (`openrct2.water.chroma_00` ~ `_31`), graceful vanilla fallback, and automatic `.park` save embedding.
+* **Frame-by-Frame Step Navigation:** Added `< Prev Step` and `Next Step >` buttons with automatic pause on manual stepping.
+* **Enhanced Permanent Apply & Bug Fixes:** Fixed multi-car `Per Car` and `Per Train` color collapse in `applyCurrentPermanent`, removed high-frequency storage writes from the animation loop, and improved FlexUI reactivity.
+
+---
+
+## 📝 TODO
+
+- [x] **First Release (`v1.0.0`) & Water RGB Update (`v1.1.0`)**
+- [ ] **Scenery & Architecture Color Synchronization**
+  - Synchronize recolorable scenery elements (walls, roofs, fences, geometric blocks, path banners, and decorative objects) with ride and water color waves.
+- [ ] **Enhanced Snapshot & Restore Engine**
+  - Add persistent restoration tracking for transient entities (guest clothing and stall merchandise) when stopping RGB mode.
 
 ---
 
 ## 📥 Installation
 
-For the full experience (including synchronized Water RGB cycling), install both the plugin script and the bundled water objects:
-
-### 1. Plugin Script
-Copy **`dist/rgb-chroma.js`** to your OpenRCT2 `plugin` folder:
-* **Windows**: `Documents\OpenRCT2\plugin\`
-* **macOS**: `~/Library/Application Support/OpenRCT2/plugin/`
-* **Linux**: `~/.config/OpenRCT2/plugin/`
-
-### 2. Custom Water Objects (for Water RGB Cycle)
-Copy the contents of the **`objects/`** folder (`openrct2.water.chroma_00.json` ~ `_31.json`) to your OpenRCT2 `object` folder:
-* **Windows**: `Documents\OpenRCT2\object\`
-* **macOS**: `~/Library/Application Support/OpenRCT2/object/`
-* **Linux**: `~/.config/OpenRCT2/object/`
-
-> **Note:** If you download a release ZIP, simply extract the `plugin/` and `object/` folders directly into your `OpenRCT2/` user directory.
+1. Download **`openrct2-rgb-chroma-v1.1.0.zip`** (recommended, includes water objects) or standalone **`rgb-chroma.js`** from [GitHub Releases](https://github.com/ReaLFoxy/openrct2-rgb-chroma/releases). Repository copies are also available in [`dist/`](./dist/rgb-chroma.js) and [`objects/`](./objects/).
+2. Place the files into your OpenRCT2 user directory:
+   * **Plugin script (`dist/rgb-chroma.js`)** → OpenRCT2 `plugin` folder:
+     * **Windows:** `Documents\OpenRCT2\plugin\`
+     * **macOS:** `~/Library/Application Support/OpenRCT2/plugin/`
+     * **Linux:** `~/.config/OpenRCT2/plugin/`
+   * **Custom water objects (`objects/*.json`)** → OpenRCT2 `object` folder:
+     * **Windows:** `Documents\OpenRCT2\object\`
+     * **macOS:** `~/Library/Application Support/OpenRCT2/object/`
+     * **Linux:** `~/.config/OpenRCT2/object/`
+   *(If you download the release ZIP, extract its `plugin/` and `object/` folders directly into your `OpenRCT2/` user directory.)*
+3. Launch OpenRCT2 and open **RGB Chroma** from the top map menu dropdown.
 
 ---
 
-## 🌊 Custom Water Objects & Compatibility FAQ
+## 🛠️ Development & Building from Source
 
-### Q. What happens if someone doesn't install the custom water objects?
-* **Zero Crashes, Graceful Fallback**: The plugin has built-in safety guards. If a player installs only `rgb-chroma.js` without the water JSON files, all core RGB features (roller coasters, flat rides, guests, stalls, and staff) will continue to work normally at 60 FPS. Only the water will remain at its current vanilla palette.
+### Prerequisites
 
-### Q. What if I share my saved park (`.park`) with someone who doesn't have the plugin or objects?
-* **Automatic Object Embedding**: OpenRCT2 automatically embeds any loaded custom objects directly into `.park` scenario and save files. If you use **"Apply Current as Permanent"** to lock in a custom water color and save the park, other players who download your `.park` file will see the custom water palette automatically, even if they never installed the object files beforehand!
+* [OpenRCT2](https://openrct2.io) v0.4.0 or newer.
+* [Node.js](https://nodejs.org/) (v18+) and `npm`.
 
----
+### Build & Run
 
-## 📋 Planned Features / Roadmap (To-Do List)
+```powershell
+# Clone the repository
+git clone https://github.com/ReaLFoxy/openrct2-rgb-chroma.git
+cd openrct2-rgb-chroma
 
-* [ ] 🌳 **Scenery & Architecture Object Color Synchronization**:
-  * Real-time RGB Chroma color synchronization for recolorable scenery elements (walls, roofs, fences, abstract geometric shapes, path banners, and decorative garden blocks).
-  * Enable park builders to sync architectural illumination and thematic park scenery directly with roller coaster tracks and water light waves.
-* [ ] 🔄 **Enhanced Snapshot & Restore Engine**:
-  * Persistent cache restoration for transient entities (guest clothing and stall merchandise) upon stopping RGB mode.
-
----
-
-## ⚠️ Known Issues
-* **Incomplete Color Restore for Transient Entities**: When clicking **"Stop RGB & Restore Colors"**, guest clothing, staff uniforms, and certain transient stall merchandise items may not completely revert to their pre-Chroma colors due to entity lifecycle and in-memory palette limitations. Track structures, ride vehicles, and water palettes restore normally.
-
----
-
-## 🛠️ Building from Source
-
-```bash
 # Install dependencies
 npm install
 
-# Build production bundle to dist/rgb-chroma.js
+# Build production bundle (outputs to dist/rgb-chroma.js)
 npm run build
 
-# Or live build & watch for local development
+# Build development bundle directly to your OpenRCT2 plugin folder
+npm run build:dev
+
+# Watch mode for active development
 npm start
 ```
+
+---
+
+## 🔧 Troubleshooting
+
+| Symptom / Question | Explanation / Action |
+| --- | --- |
+| Custom water objects not installed | Core 60 FPS RGB effects (rides, tracks, guests, stalls, staff) work normally with zero crashes; water stays on its vanilla palette. |
+| Sharing `.park` saves with other players | OpenRCT2 embeds loaded custom water objects inside `.park` files when locked via **Apply Current as Permanent**, so other players see them without separate installation. |
+| Guest/staff clothes do not fully revert on restore | Known entity lifecycle and in-memory palette limitation for transient entities; tracks, ride vehicles, and water palettes restore normally. |
 
 ---
 
